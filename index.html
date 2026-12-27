@@ -1384,7 +1384,7 @@
 }
 
     /* Release 1: first-visit About HomeGroups introduction */
-    #aboutHomeGroupsDialog {
+    :is(#aboutHomeGroupsDialog, #nextPhaseDialog) {
       width: min(680px, calc(100vw - 28px));
       max-height: min(86vh, 780px);
       margin: auto;
@@ -1399,7 +1399,7 @@
       overflow: hidden;
     }
 
-    #aboutHomeGroupsDialog::backdrop {
+    :is(#aboutHomeGroupsDialog, #nextPhaseDialog)::backdrop {
       background: rgba(2,6,15,.78);
       backdrop-filter: blur(8px);
     }
@@ -1460,7 +1460,15 @@
       margin-top: 24px;
     }
 
-    #aboutHomeGroupsEnter {
+    #nextPhaseBtn {
+      color: #f3c878;
+      border-color: rgba(243,200,120,.5);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    #nextPhaseDialog .about-homegroups-card { overflow-y: auto; max-height: 84vh; }
+    #nextPhaseDialog a { display: inline-flex; align-items: center; text-decoration: none; }
+    #aboutHomeGroupsEnter, #nextPhaseDialog a {
       min-height: 46px;
       padding-inline: 22px;
       border-color: rgba(243,200,120,.45);
@@ -1477,7 +1485,7 @@
     }
 
     @media (max-width: 520px) {
-      #aboutHomeGroupsDialog {
+      :is(#aboutHomeGroupsDialog, #nextPhaseDialog) {
         width: calc(100vw - 18px);
         max-height: 92vh;
         border-radius: 19px;
@@ -1502,6 +1510,8 @@
         <option value="">Select Card</option>
 
         <optgroup label="⚡ Start Here">
+          <!-- Empty action value keeps the preview out of previous/next card rotation. -->
+          <option id="nextPhaseOption" value="">Preview NextPhase</option>
           <option value="today">🔥 Today</option>
           <option value="studyhub">🧭 Study Hub</option>
           <option value="discipleship">🪜 Learning Path</option>
@@ -1572,6 +1582,7 @@
       <button id="reloadCardBtn" class="ui-btn utility-btn" type="button" aria-label="Reload current card" title="Reload current card">↻</button>
       <button id="aboutHomeGroupsBtn" class="ui-btn utility-btn" type="button" aria-label="About HomeGroups" title="About HomeGroups">ⓘ</button>
       </div>
+      <button id="nextPhaseBtn" type="button" class="ui-btn" aria-haspopup="dialog" aria-controls="nextPhaseDialog">Preview NextPhase</button>
     </header>
 
     <main id="viewport">
@@ -1936,6 +1947,44 @@
       </div>
     </main>
   </div>-->
+
+  <dialog id="nextPhaseDialog" aria-labelledby="nextPhaseTitle">
+    <form method="dialog" class="about-homegroups-card">
+      <p class="about-homegroups-kicker">HomeGroups · NextPhase</p>
+      <h2 id="nextPhaseTitle" class="about-homegroups-title">A glimpse of what’s ahead</h2>
+      <div class="about-homegroups-copy">
+        <p>We’d love for you to try this week’s Bible study in NextPhase. It opens in a new tab, so you can return to your place here.</p>
+        <p>Some activities are demos. In live Fellowship, people you share with can read your messages, and those messages are saved.</p>
+      </div>
+      <div class="about-homegroups-actions">
+        <a class="ui-btn" href="https://emartinie.github.io/NextPhase/" target="_blank" rel="noopener noreferrer">Explore NextPhase ↗</a>
+        <button class="ui-btn" type="submit">Maybe later</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('nextPhaseDialog');
+      const picker = document.getElementById('cardSelector');
+      const preview = document.getElementById('nextPhaseOption');
+      document.getElementById('nextPhaseBtn').addEventListener('click', () => dialog.showModal());
+      dialog.querySelector('a').addEventListener('click', () => dialog.close());
+
+      let previous = picker.selectedOptions[0];
+      function rememberCard() {
+        if (!preview.selected) previous = picker.selectedOptions[0];
+      }
+      for (const event of ['focus', 'pointerdown', 'keydown']) {
+        picker.addEventListener(event, rememberCard);
+      }
+      picker.addEventListener('change', event => {
+        if (!preview.selected) return rememberCard();
+        event.stopImmediatePropagation();
+        picker.value = previous?.value || '';
+        dialog.showModal();
+      }, true);
+    })();
+  </script>
 
   <dialog id="aboutHomeGroupsDialog" aria-labelledby="aboutHomeGroupsTitle">
     <article class="about-homegroups-card">
