@@ -126,3 +126,7 @@ PR #36 final hardening: [release proofing and lock procedure](../FELLOWSHIP-PHAS
 
 ## Fellowship content sharing
 Commons post and reply forms use js/commons-content.js for canonical Reading links. js/fellowship-shared-reader.js mounts the existing Scripture and weekly study readers within the workspace. Run node tools/check-conflict-markers.cjs to scan tracked files for Git conflict markers.
+
+## NextPhase invitation
+
+The index.html header button and Start Here action share #nextPhaseDialog. Its link opens https://emartinie.github.io/NextPhase/ separately. The empty action value excludes it from card stepping.
