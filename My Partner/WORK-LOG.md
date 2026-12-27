@@ -239,3 +239,7 @@ Controlled candidate final verification: 43/43 combined checks; follow-up 3/3 vi
 - Added browser regressions for each validation defect and a local-emulator revocation case; updated affected feed/excursion/study tests and the stale rollout fixture. [Review note and commands](../FELLOWSHIP-CONVERSATION-FIRST-FIXES.md). Final verification results are recorded below.
 - No real-account/provider/device verification, production writes, rule/configuration changes, merge or deployment.
 - Final evidence: 90/90 focused Fellowship cases, 79/79 Commons client/browser checks, and 15/15 local Firestore rules groups passed (184 total). Three affected modules parsed; whitespace checks passed. Desktop/mobile screenshots inspected, including an open attachment picker. The full historical aggregate was not certified; the focused command and limits are recorded in the review note.
+
+## NextPhase invitation
+
+Codex added an optional NextPhase preview in index.html. Chromium checks covered header and menu activation, dismissal, selection restoration and new-tab navigation at desktop and phone widths. Pending merge and production verification.
